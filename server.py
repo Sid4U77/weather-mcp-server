@@ -14,9 +14,19 @@ from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 # Create an MCP server
 mcp = FastMCP("weather")
+
+# Both tools only read live data from api.weather.gov: they change
+# nothing, are safe to repeat, and reach an external (open-world) API.
+READ_ONLY_ANNOTATIONS = ToolAnnotations(
+    readOnlyHint=True,
+    destructiveHint=False,
+    idempotentHint=True,
+    openWorldHint=True,
+)
 
 # Constants
 NWS_API_BASE = "https://api.weather.gov"
@@ -97,7 +107,7 @@ Instructions: {props.get('instruction', 'No specific instructions provided')}
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 async def get_alerts(state: str) -> str:
     """Get weather alerts for a US state.
 
@@ -124,7 +134,7 @@ async def get_alerts(state: str) -> str:
     return "\n---\n".join(alerts)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 async def get_forecast(latitude: float, longitude: float) -> str:
     """Get weather forecast for a location.
 

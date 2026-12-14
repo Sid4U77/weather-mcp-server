@@ -1,5 +1,7 @@
 # Weather MCP Server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/sid4u77-weather-mcp-server-33m3e2?v=531d67f602f31a705985ad65d034dc04)](https://m8ven.ai/mcp/sid4u77-weather-mcp-server-33m3e2?s=readme)
+
 A small server that lets an AI assistant talk to the US National Weather Service. Instead of the AI guessing the weather, it calls real tools on this server and gets live data back — the same pattern used by production MCP servers.
 
 ## What it does
